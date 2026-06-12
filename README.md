@@ -33,32 +33,7 @@ binance-futures-bot/
 └── README.md         # Setup and usage guide
 ```
 
-## Setup & Installation
-
-### 1. Prerequisites
-Ensure you have Python 3.8+ installed.
-
-### 2. Install Dependencies
-Clone/navigate to the project directory and install the required dependencies:
-```bash
-pip install -r requirements.txt
-```
-
-### 3. Configuration
-1. Register and generate API credentials on the [Binance Futures Testnet](https://testnet.binancefuture.com).
-2. Copy `.env.template` to a new file named `.env`:
-   ```bash
-   copy .env.template .env
-   ```
-3. Open `.env` and fill in your Testnet API credentials:
-   ```ini
-   BINANCE_API_KEY=your_testnet_api_key_here
-   BINANCE_API_SECRET=your_testnet_api_secret_here
-   ```
-
----
-
-## Usage Instructions
+Instructions
 
 Run the bot CLI using `python -m src.cli` with positional arguments:
 
@@ -77,25 +52,6 @@ python -m src.cli [SYMBOL] [SIDE] [ORDER_TYPE] [QUANTITY] [OPTIONS]
 
 ---
 
-### Examples
-
-#### Place a MARKET Buy Order
-```bash
-python -m src.cli BTCUSDT BUY MARKET 0.002
-```
-
-#### Place a LIMIT Sell Order
-```bash
-python -m src.cli BTCUSDT SELL LIMIT 0.005 --price 98500
-```
-
-#### Error Example (Missing Price for LIMIT order)
-```bash
-python -m src.cli BTCUSDT BUY LIMIT 0.001
-# Error: --price option is required when using LIMIT order type.
-```
-
----
 
 ## Running the Tests
 
